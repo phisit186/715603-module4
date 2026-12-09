@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>715603-368 Module 4: Climate Uncertainty &amp; Agricultural Risk Planning</title>
+  <style>
+    :root {
+      --primary: #1e293b;
+      --accent: #3730a3;
+      --accent-hover: #312e81;
+      --accent-bg: #eef2ff;
+      --warm-bg: #fffbeb;
+      --warm-border: #d97706;
+      --border: #cbd5e1;
+      --page-bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--page-bg);
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 36px 44px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Header */
+    .doc-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .course-tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .doc-header h1 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .doc-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Reading Box */
+    .reading-card {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 24px;
+    }
+
+    .reading-card h2 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .reading-card p {
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .paper-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 4px;
+    }
+
+    .paper-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Briefing Box */
+    .briefing-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .briefing-box h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .briefing-box p {
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    .briefing-box ul {
+      margin-left: 20px;
+      margin-bottom: 10px;
+      font-size: 0.93rem;
+    }
+
+    .briefing-box li {
+      margin-bottom: 8px;
+    }
+
+    /* Study Guide & AI Companion */
+    .guide-box {
+      background: var(--warm-bg);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--warm-border);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .guide-box h2 {
+      font-size: 1.08rem;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+
+    .guide-steps {
+      margin-left: 20px;
+      font-size: 0.92rem;
+      color: #451a03;
+      margin-bottom: 16px;
+    }
+
+    .guide-steps li {
+      margin-bottom: 6px;
+    }
+
+    .ai-prompt-card {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .ai-prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .ai-prompt-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .copy-btn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: #fde68a;
+    }
+
+    .prompt-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    /* Student Form */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 28px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    /* Worksheet Sections */
+    .part-banner {
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      padding: 9px 14px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 30px 0 18px 0;
+    }
+
+    .q-item {
+      margin-bottom: 24px;
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .q-pts {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .q-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .sub-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Print Mirror */
+    .print-mirror {
+      display: none;
+    }
+
+    /* Sticky Action Bar */
+    .action-bar {
+      position: sticky;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 18px;
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 20px 16px;
+      }
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .action-bar {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+      }
+      .btn-row {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Print Layout */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11pt;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .no-print,
+      .guide-box,
+      .briefing-box,
+      .paper-btn,
+      .action-bar,
+      textarea {
+        display: none !important;
+      }
+      .print-mirror {
+        display: block !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 10px 12px;
+        min-height: 75px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #0f172a;
+        background: #ffffff;
+      }
+      input[type="text"],
+      input[type="date"] {
+        border: none;
+        border-bottom: 1px solid #94a3b8;
+        border-radius: 0;
+        padding: 4px 2px;
+        font-weight: 600;
+      }
+      .part-banner {
+        break-after: avoid;
+        margin-top: 20px;
+      }
+      .q-item,
+      .sub-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="doc-header">
+    <div class="course-tag">715603-368 SMART TECHNOLOGY FOR SUSTAINABLE AGRICULTURE (PH.D. PROGRAM)</div>
+    <h1>Module 4: Climate Uncertainty &amp; Agricultural Risk Planning</h1>
+    <div class="doc-meta">
+      <span>Faculty of Animal Science and Agricultural Technology, Silpakorn University</span>
+      <span class="score-pill">Seminar Worksheet: 20 Points</span>
+    </div>
+  </header>
+
+  <!-- Assigned Reading -->
+  <section class="reading-card">
+    <h2>Assigned Reading (1 Paper)</h2>
+    <p>
+      Suvarnaphaet, P. (2026).
+      <em>Probabilistic Risk Assessment of In-Season Rice Production in Northeastern Thailand under Climate Uncertainty: An Application of Monte Carlo Simulation</em>.
+      Journal of Science and Technology Kasetsart University, 15(2), 68–75.
+    </p>
+    <a class="paper-btn no-print" href="https://ph03.tci-thaijo.org/index.php/JSTKU/article/view/4567" target="_blank" rel="noopener">
+      Open / Download Research Paper (PDF)
+    </a>
+  </section>
+
+  <!-- Executive Briefing -->
+  <section class="briefing-box no-print">
+    <h2>Executive Briefing: Why Planning for "Average Weather" Fails in Farming</h2>
+    <p>
+      Many agricultural budgets and crop insurance schemes still plan around a single "average" yield. The problem is that farmers do not live in an average year—they live through droughts, heatwaves, and erratic rain. In this study, <strong>Monte Carlo simulation</strong> simply means running 10,000 "what-if" weather scenarios on a computer to see not just the average harvest, but how bad a severe year could realistically get.
+    </p>
+    <ul>
+      <li><strong>The Hidden Risk in Northeastern Rice (10,000 Scenarios):</strong> Under projected 2030s climate conditions (SSP2-4.5), rain-fed rice across Northeastern Thailand averages <strong>10.45 million tons</strong> per year. However, the simulations reveal a <strong>50.4% chance</strong> that annual output will fall below that average—and in a severe 1-in-20 bad year (95% Value at Risk), harvest drops to <strong>10.22 million tons</strong>, wiping out <strong>230,000 tons</strong> of rice.</li>
+      <li><strong>Wild Swings Hurt More Than Gradual Warming:</strong> Heat is the main driver of yield loss, while timely rainfall and farming technology help cushion the blow. More importantly, when the author tested widening the swings (variability) of temperature and rain by just 10%, worst-case losses worsened sharply—proving that erratic weather shocks damage farms faster than slow shifts in average temperature.</li>
+      <li><strong>Smarter Insurance and Disaster Reserves:</strong> Calculating disaster relief budgets or crop insurance premiums from "average" historical losses leaves farmers under-protected when extreme weather hits. Looking at downside risk figures helps agencies and agribusinesses set realistic financial reserves before a crisis arrives.</li>
+    </ul>
+  </section>
+
+  <!-- Study Guide & AI Companion -->
+  <section class="guide-box no-print">
+    <h2>Study Guide &amp; AI Learning Companion (Optional Help)</h2>
+    <ol class="guide-steps">
+      <li><strong>Skip the math formulas, keep the management insight:</strong> You do not need to learn statistics or Python coding. Focus on why preparing for "worst-case weather years" is safer than relying on "average" numbers.</li>
+      <li><strong>Use AI as a study partner:</strong> Copy any prompt below into Gemini, ChatGPT, or DeepSeek to translate the statistical concepts into everyday business terms or polish your English grammar.</li>
+      <li><strong>Connect to your real work:</strong> Strong answers draw directly from how weather swings, supply shortages, or budget reserves affect your own workplace, farm, or doctoral research topic.</li>
+    </ol>
+
+    <div class="ai-prompt-card">
+      <div class="ai-prompt-header">
+        <span class="ai-prompt-title">Prompt 1: Explain the Paper Without Statistics Jargon</span>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this, 'p1')">Copy Prompt</button>
+      </div>
+      <div class="prompt-code" id="p1">I am a working adult taking a Ph.D. seminar on Smart Agriculture, and I do not have a math or statistics background. Please explain the paper "Probabilistic Risk Assessment of In-Season Rice Production in Northeastern Thailand under Climate Uncertainty" (Suvarnaphaet, 2026) in plain, everyday English. Skip all equations and statistical jargon. Focus on: (1) why relying only on "average" harvest numbers is dangerous, (2) what the 10,000 simulated weather scenarios showed about potential rice losses in a bad year, and (3) how crop insurance and farm managers should use these findings.</div>
+    </div>
+
+    <div class="ai-prompt-card">
+      <div class="ai-prompt-header">
+        <span class="ai-prompt-title">Prompt 2: Map Good, Average, and Bad Years in My Own Field</span>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this, 'p2')">Copy Prompt</button>
+      </div>
+      <div class="prompt-code" id="p2">For my seminar worksheet, I need to build a simple weather-risk contingency plan for an agricultural operation or project in [TYPE YOUR JOB, CROP, LIVESTOCK, OR RESEARCH AREA HERE]. Ask me 3 short questions about how drought, heat, or unseasonal rain hurts production in my work so we can sketch practical buffers and financial safety nets together.</div>
+    </div>
+
+    <div class="ai-prompt-card" style="margin-bottom: 0;">
+      <div class="ai-prompt-header">
+        <span class="ai-prompt-title">Prompt 3: Fix My English Grammar Naturally</span>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this, 'p3')">Copy Prompt</button>
+      </div>
+      <div class="prompt-code" id="p3">Please check my draft answer below for basic English grammar and readability. Keep my exact ideas and my natural, straightforward voice. Do not add fancy academic buzzwords or long, complicated sentences: [PASTE YOUR DRAFT HERE]</div>
+    </div>
+  </section>
+
+  <!-- Student Information -->
+  <form id="moduleForm">
+    <div class="student-grid">
+      <div class="field-group">
+        <label for="stName">Student Full Name</label>
+        <input type="text" id="stName" placeholder="e.g., Somchai Jaidee">
+      </div>
+      <div class="field-group">
+        <label for="stId">Student ID</label>
+        <input type="text" id="stId" placeholder="e.g., 691120001">
+      </div>
+      <div class="field-group">
+        <label for="stDate">Date</label>
+        <input type="date" id="stDate">
+      </div>
+      <div class="field-group">
+        <label for="stJob">Current Occupation / Field of Interest</label>
+        <input type="text" id="stJob" placeholder="e.g., Agricultural Policy Officer / Farm Owner">
+      </div>
+    </div>
+
+    <!-- PART 1 -->
+    <div class="part-banner">PART 1: READING REFLECTION &amp; RISK THINKING (6 Points)</div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <span class="q-title">1.1 Why "Average" Numbers Can Fool Farm and Policy Managers</span>
+        <span class="q-pts">3 Points</span>
+      </div>
+      <p class="q-desc">
+        The study shows that while Northeastern rice averages 10.45 million tons, there is over a 50% chance of falling below that average—and a 1-in-20 bad year can wipe out 230,000 tons. Think about a farm budget, supply chain, or extension project in your own experience. Describe a situation where planning around an "average year" left people unprepared when a bad season hit.
+      </p>
+      <textarea id="q1_1" placeholder="Write your practical reflection here..."></textarea>
+      <div class="print-mirror" id="mirror_q1_1"></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <span class="q-title">1.2 Why Unpredictable Weather Swings Hurt More Than Gradual Change</span>
+        <span class="q-pts">3 Points</span>
+      </div>
+      <p class="q-desc">
+        When the author widened the day-to-day swings (variability) of temperature and rainfall by just 10%, worst-case production losses worsened sharply. From your own field or work observations, explain why erratic weather shocks (such as delayed rains, sudden heatwaves, or unseasonal storms) disrupt farm operations far more than slow, steady changes over time.
+      </p>
+      <textarea id="q1_2" placeholder="Write your explanation here..."></textarea>
+      <div class="print-mirror" id="mirror_q1_2"></div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="part-banner">PART 2: INSURANCE, RESERVES &amp; FIELD RESILIENCE (6 Points)</div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <span class="q-title">2.1 Fixing Crop Insurance and Disaster Relief Budgets</span>
+        <span class="q-pts">3 Points</span>
+      </div>
+      <p class="q-desc">
+        In the Discussion section, the author points out that current crop insurance programs and government relief budgets often calculate payouts based on "average" historical losses, leaving growers under-compensated during severe disasters. If you were advising a cooperative, bank, or agricultural agency, what practical changes would you recommend to protect smallholders during extreme weather years?
+      </p>
+      <textarea id="q2_1" placeholder="Write your policy or management recommendation here..."></textarea>
+      <div class="print-mirror" id="mirror_q2_1"></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <span class="q-title">2.2 Practical Farm-Level Buffers Against Climate Uncertainty</span>
+        <span class="q-pts">3 Points</span>
+      </div>
+      <p class="q-desc">
+        The paper notes that while rising heat increases production risk, rainfall management and appropriate technology help reduce risk. Beyond waiting for government relief, what 2–3 practical, affordable adjustments (such as farm ponds, staggered planting dates, heat-tolerant varieties, or diversified crops) should farmers adopt to cushion themselves against a bad weather year?
+      </p>
+      <textarea id="q2_2" placeholder="Write your practical farm-level strategies here..."></textarea>
+      <div class="print-mirror" id="mirror_q2_2"></div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="part-banner">PART 3: PRACTICAL CLIMATE RISK PLAN FOR YOUR CONTEXT (8 Points)</div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <span class="q-title">3.1 Building a Downside Risk &amp; Contingency Plan</span>
+        <span class="q-pts">8 Points (2 pts per section)</span>
+      </div>
+      <p class="q-desc">
+        Select an agricultural enterprise, supply chain, or doctoral research topic you know well that depends on seasonal weather. Instead of planning for a single average outcome, sketch a practical three-scenario risk plan below.
+      </p>
+
+      <div class="sub-card">
+        <label for="p3_a">A. The Weather-Sensitive Operation (2 Points)</label>
+        <p class="q-desc" style="margin-top:4px;">What crop, livestock system, or agribusiness operation are you focusing on, and which specific weather hazard (heat spike, drought, flood, or erratic rain) threatens it most?</p>
+        <textarea id="p3_a" style="min-height: 80px;" placeholder="Describe the operation and its main weather vulnerability..."></textarea>
+        <div class="print-mirror" id="mirror_p3_a"></div>
+      </div>
+
+      <div class="sub-card">
+        <label for="p3_b">B. Best-Case, Average-Case, and Worst-Case Scenarios (2 Points)</label>
+        <p class="q-desc" style="margin-top:4px;">In plain business terms, estimate what happens to yield, cost, or income in: (1) a good weather year, (2) a normal year, and (3) a severe 1-in-20 bad weather year.</p>
+        <textarea id="p3_b" style="min-height: 80px;" placeholder="Good year: ...&#10;Average year: ...&#10;Worst-case year: ..."></textarea>
+        <div class="print-mirror" id="mirror_p3_b"></div>
+      </div>
+
+      <div class="sub-card">
+        <label for="p3_c">C. Early Warning Signals &amp; Field Buffers (2 Points)</label>
+        <p class="q-desc" style="margin-top:4px;">What simple weather forecasts or field signs will warn you early that a bad season is coming, and what physical action will you take immediately to cut losses?</p>
+        <textarea id="p3_c" style="min-height: 80px;" placeholder="State early warning indicators and immediate field adjustments..."></textarea>
+        <div class="print-mirror" id="mirror_p3_c"></div>
+      </div>
+
+      <div class="sub-card">
+        <label for="p3_d">D. Financial &amp; Management Safety Net (2 Points)</label>
+        <p class="q-desc" style="margin-top:4px;">How will you structure cash reserves, input credit, buyer contracts, or crop insurance so the operation survives a worst-case year without going bankrupt?</p>
+        <textarea id="p3_d" style="min-height: 80px;" placeholder="Outline your financial reserve or risk-sharing buffer..."></textarea>
+        <div class="print-mirror" id="mirror_p3_d"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="action-bar no-print">
+      <div class="save-status" id="saveStatus">Autosaved on this device</div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-clear" onclick="clearForm()">Clear All</button>
+        <button type="button" class="btn btn-print" onclick="prepareAndPrint()">Print / Save as PDF</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  const STORAGE_PREFIX = 'su_715603_m4_';
+  const inputIds = ['stName', 'stId', 'stDate', 'stJob'];
+  const areaIds = ['q1_1', 'q1_2', 'q2_1', 'q2_2', 'p3_a', 'p3_b', 'p3_c', 'p3_d'];
+
+  function syncMirrors() {
+    areaIds.forEach(id => {
+      const ta = document.getElementById(id);
+      const mirror = document.getElementById('mirror_' + id);
+      if (ta && mirror) {
+        mirror.textContent = ta.value.trim() ? ta.value : ' ';
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    inputIds.forEach(id => {
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem(STORAGE_PREFIX + id);
+      if (saved) el.value = saved;
+      el.addEventListener('input', () => {
+        localStorage.setItem(STORAGE_PREFIX + id, el.value);
+        showSaveStatus();
+      });
+    });
+
+    areaIds.forEach(id => {
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem(STORAGE_PREFIX + id);
+      if (saved) el.value = saved;
+      el.addEventListener('input', () => {
+        localStorage.setItem(STORAGE_PREFIX + id, el.value);
+        syncMirrors();
+        showSaveStatus();
+      });
+    });
+
+    if (!document.getElementById('stDate').value) {
+      document.getElementById('stDate').value = new Date().toISOString().split('T')[0];
+    }
+
+    syncMirrors();
+  });
+
+  window.addEventListener('beforeprint', syncMirrors);
+
+  function showSaveStatus() {
+    const status = document.getElementById('saveStatus');
+    status.textContent = 'Saving...';
+    clearTimeout(window.saveTimer);
+    window.saveTimer = setTimeout(() => {
+      status.textContent = 'All changes saved on this device';
+    }, 1000);
+  }
+
+  function prepareAndPrint() {
+    syncMirrors();
+    window.print();
+  }
+
+  function clearForm() {
+    if (confirm('Clear all typed answers on this page?')) {
+      [...inputIds, ...areaIds].forEach(id => {
+        localStorage.removeItem(STORAGE_PREFIX + id);
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('stDate').value = new Date().toISOString().split('T')[0];
+      syncMirrors();
+      showSaveStatus();
+    }
+  }
+
+  function copyPrompt(btn, elementId) {
+    const text = document.getElementById(elementId).innerText;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => markCopied(btn));
+    } else {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      markCopied(btn);
+    }
+  }
+
+  function markCopied(btn) {
+    const original = btn.innerText;
+    btn.innerText = 'Copied!';
+    setTimeout(() => {
+      btn.innerText = original;
+    }, 1500);
+  }
+</script>
+</body>
+</html>
